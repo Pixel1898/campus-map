@@ -9,11 +9,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
 h1{margin:0 0 14px;font-size:24px}h2{margin:0 0 10px;font-size:18px}
 section{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px}
-button,input{font:inherit;color:inherit}
+button{font:inherit;color:inherit}
 button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:none;padding:0 14px;cursor:pointer}
 button.go{background:var(--main);color:var(--on);border:0;font-weight:700}button:disabled{opacity:.5;cursor:default}
-input{width:100%;height:46px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 12px;font-size:16px}
-label{display:grid;gap:4px;color:var(--sub);font-size:14px;margin-bottom:10px}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}ol li{display:grid;grid-template-columns:4.6em 1fr;gap:10px}
 ol b{font-weight:700}.y{color:var(--ok)}.n{color:var(--bad)}.w{color:var(--sub)}
 p{margin:0 0 10px}.s{color:var(--sub);font-size:14px}
@@ -29,15 +27,15 @@ p{margin:0 0 10px}.s{color:var(--sub);font-size:14px}
 <section><h2>설정 점검</h2><ol id="chk"></ol>
 <div class="row" style="margin-top:12px"><button id="again">다시 점검</button><button id="cp" class="go" hidden>보안 규칙 복사</button></div>
 <p class="s" id="cpn" hidden style="margin-top:8px">복사한 다음 Firebase 콘솔의 Realtime Database &gt; 규칙에 전부 바꿔 붙여 넣고 ‘게시’를 누르세요.</p></section>
-<section id="in" hidden><h2>관리자 로그인</h2><form id="f"><label>이메일<input id="em" type="email" autocomplete="username" required></label><label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><button class="go">로그인</button></form></section>
+<section id="in" hidden><h2>관리자 로그인</h2><p class="s">처음 로그인한 구글 계정으로 보안 규칙을 만들어요. 다음에도 같은 계정으로 로그인해 주세요.</p><button id="go" class="go">Google 계정으로 로그인</button></section>
 <section id="mod" hidden><h2>학생 추가</h2><p id="lk"></p><div class="row"><button id="tg"></button><button id="out">로그아웃</button></div></section>
 <section id="ppl" hidden><h2>모두가 만든 학생</h2><div class="row" id="tabs"></div><div id="list"></div></section>
 <div id="msg" role="status" hidden></div>
 </main>
 <script src="config.js"></script><script src="rules.js"></script><script src="store.js"></script>
 <script>
-const $=i=>document.getElementById(i),MAPS={cnu:'충남대',han:'한밭대',woo:'우송대',sch:'순천향대'};let map='cnu',off=null,mt=0,adm=false,opened=true;
-const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,4000)};
+const $=i=>document.getElementById(i),MAPS={cnu:'충남대',han:'한밭대',woo:'우송대',sch:'순천향대'};let F=null,map='cnu',off=null,mt=0,adm=false,opened=true;
+const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,7000)};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
 const lines={};
 function line(k,st,t){if(!lines[k]){const li=el('li');li.append(el('b'),el('span'));$('chk').append(lines[k]=li)}const [b,s]=lines[k].children;b.textContent={y:'됨',n:'안 됨',w:'확인 중'}[st];b.className=st;s.textContent=t}
@@ -48,22 +46,22 @@ async function check(){
     if(!c.databaseURL)return line('cfg','n','설정값에 databaseURL 줄이 없어요. Realtime Database를 만든 뒤 설정값을 다시 복사하거나, databaseURL: "데이터베이스 주소" 줄을 직접 넣어 주세요.');
     line('cfg','y','config.js에 설정값이 들어 있어요.');
     line('net','w','데이터베이스에 연결하는 중이에요.');
-    try{f=await store.open();await store.online(9000);line('net','y','데이터베이스에 연결됐어요.')}catch(e){return line('net','n','데이터베이스에 연결하지 못했어요. databaseURL이 콘솔에 보이는 주소와 같은지 확인해 주세요.')}
+    try{F=f=await store.open();await store.online(9000);line('net','y','데이터베이스에 연결됐어요.')}catch(e){return line('net','n','데이터베이스에 연결하지 못했어요. databaseURL이 콘솔에 보이는 주소와 같은지 확인해 주세요.')}
     const u=f.auth.currentUser,real=u&&!u.isAnonymous;$('in').hidden=!!real;
-    line('me',real?'y':'n',real?`${u.email} 계정으로 로그인했어요.`:'아래에서 관리자 계정으로 로그인해 주세요.');
+    line('me',real?'y':'n',real?`${u.email} 계정으로 로그인했어요.`:'아래에서 구글 계정으로 로그인해 주세요.');
     line('ano','w','초대 없이 저장되는지 보는 중이에요.');
     // a throw-away account in its own corner, so the administrator stays signed in
     {const {A,U}=f,p=A.getApps().find(a=>a.name==='probe')||A.initializeApp(store.cfg,'probe');let au;try{au=U.initializeAuth(p,{persistence:U.inMemoryPersistence})}catch(e){au=U.getAuth(p)}
       try{const r=await U.signInAnonymously(au);await U.deleteUser(r.user).catch(()=>{});line('ano','y','초대나 로그인 없이 저장할 수 있어요.')}catch(e){line('ano','n',/operation-not-allowed|admin-restricted|configuration-not-found/.test(e.code)?'Authentication > 로그인 방법에서 ‘익명’을 켜 주세요.':/too-many|quota/.test(e.code)?'지금은 새 방문자가 너무 많아요. 한 시간쯤 뒤에 다시 점검해 주세요.':'익명 로그인을 확인하지 못했어요. ('+(e.code||e.message)+')')}}
     adm=real&&await store.isAdmin();
-    line('rul',adm?'y':'n',adm?'보안 규칙이 적용됐어요.':real?'보안 규칙이 아직이에요. 아래 버튼으로 복사해서 콘솔에 붙여 넣어 주세요.':'로그인하면 보안 규칙을 만들어 드려요.');
+    line('rul',adm?'y':'n',adm?'보안 규칙이 적용됐어요.':real?'이 계정으로 된 보안 규칙이 아직이에요. 아래 버튼으로 복사해서 콘솔에 붙여 넣어 주세요. 이미 넣었다면 그때 쓴 구글 계정으로 로그인해 주세요.':'로그인하면 보안 규칙을 만들어 드려요.');
     if(real){$('cp').hidden=$('cpn').hidden=adm;$('cp').onclick=async()=>{const t=makeRules(u.uid);try{await navigator.clipboard.writeText(t);say('보안 규칙을 복사했어요.')}catch(e){const a=el('textarea',t);a.style.cssText='width:100%;height:200px';$('cpn').after(a);a.select();say('아래 글을 전부 복사해 주세요.')}}}
     if(adm){opened=await store.isOpen()!==false;lock();tabs();show()}
   }finally{$('mod').hidden=!(f&&f.auth.currentUser&&!f.auth.currentUser.isAnonymous);$('tg').hidden=$('lk').hidden=!adm;$('ppl').hidden=!adm;$('again').disabled=false}}
 function lock(){$('lk').textContent=opened?'지금은 링크를 아는 누구나 학생을 추가할 수 있어요.':'지금은 잠겨 있어요. 이미 있는 학생은 계속 보여요.';$('tg').textContent=opened?'추가 잠그기':'추가 다시 열기'}
 $('tg').onclick=async()=>{$('tg').disabled=true;try{await store.put('open',!opened);opened=!opened;lock();say(opened?'다시 열었어요.':'잠갔어요. 지금부터 새 학생은 저장되지 않아요.')}catch(e){say('바꾸지 못했어요. 잠시 후 다시 해 주세요.')}$('tg').disabled=false};
 $('out').onclick=async()=>{const f=await store.open();if(off){off();off=null}await f.auth.signOut();adm=false;check()};
-$('f').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('f').querySelector('button');b.disabled=true;try{const f=await store.open();await f.U.signInWithEmailAndPassword(f.auth,$('em').value.trim(),$('pw').value);$('pw').value='';await check()}catch(x){say(/invalid|wrong|not-found/.test(x.code)?'이메일이나 비밀번호가 맞지 않아요.':/too-many/.test(x.code)?'너무 여러 번 틀렸어요. 잠시 후 다시 해 주세요.':/not-allowed/.test(x.code)?'Authentication > 로그인 방법에서 ‘이메일/비밀번호’를 켜 주세요.':'로그인하지 못했어요. ('+(x.code||x.message)+')')}b.disabled=false};
+$('go').onclick=async()=>{const b=$('go');b.disabled=true;try{const g=new F.U.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});await F.U.signInWithPopup(F.auth,g);await check()}catch(x){const c=x.code||'';if(!/popup-closed|cancelled-popup/.test(c))say(/unauthorized-domain/.test(c)?`Authentication > 설정 > 승인된 도메인에 이 주소를 추가해 주세요: ${location.hostname}`:/not-allowed|configuration-not-found/.test(c)?'Authentication > 로그인 방법에서 ‘Google’을 켜 주세요.':/popup-blocked/.test(c)?'브라우저가 로그인 창을 막았어요. 팝업을 허용하고 다시 눌러 주세요.':/auth-domain-config/.test(c)?'config.js에 authDomain 줄이 없어요. 설정값을 다시 복사해 주세요.':'로그인하지 못했어요. ('+(c||x.message)+')')}b.disabled=false};
 function tabs(){$('tabs').textContent='';for(const k in MAPS){const b=el('button',MAPS[k]);b.setAttribute('aria-pressed',k===map);b.onclick=()=>{map=k;tabs();show()};$('tabs').append(b)}}
 async function show(){const f=await store.open(),m=map;if(off)off();$('list').textContent='불러오는 중';
   off=f.D.onValue(f.ref('maps/'+m),s=>{const all=[];s.forEach(c=>{all.push([c.key,c.val()])});all.sort((a,b)=>b[1].t-a[1].t);const L=$('list');L.textContent='';

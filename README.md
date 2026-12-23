@@ -15,8 +15,8 @@
 
 1. [console.firebase.google.com](https://console.firebase.google.com/)에서 프로젝트를 만듭니다. 애널리틱스는 꺼도 됩니다. 요금제는 기본인 **Spark(무료)** 그대로 둡니다.
 2. [Realtime Database](https://console.firebase.google.com/project/_/database)에서 **데이터베이스 만들기**. 위치는 싱가포르(asia-southeast1), 규칙은 **잠금 모드**.
-3. [Authentication](https://console.firebase.google.com/project/_/authentication)을 시작하고 **로그인 방법** 탭에서 **익명**과 **이메일/비밀번호**를 켭니다.
-4. 같은 화면의 **사용자** 탭에서 **사용자 추가**로 내 관리자 계정(이메일, 비밀번호)을 만듭니다.
+3. [Authentication](https://console.firebase.google.com/project/_/authentication)을 시작하고 **로그인 방법** 탭에서 **익명**과 **Google**을 켭니다.
+4. 같은 화면의 **설정 > 승인된 도메인**에서 `내아이디.github.io`를 추가합니다.
 5. **프로젝트 설정(톱니바퀴) > 내 앱**에서 웹 앱(`</>`)을 등록하면 `const firebaseConfig = { ... };`가 나옵니다. 이 부분을 복사합니다.
 
 꼭 2번 다음에 5번을 하세요. 순서가 바뀌면 `databaseURL` 줄이 빠질 수 있습니다.
@@ -24,7 +24,7 @@
 ## 3. 둘을 연결하기
 
 1. GitHub 저장소에서 `config.js`를 열고 연필 버튼을 누른 뒤, `const firebaseConfig = {`부터 `};`까지를 복사한 것으로 바꾸고 **Commit changes**.
-2. 1~2분 뒤 `https://내아이디.github.io/campus-map/admin.html`을 열고 관리자 계정으로 로그인합니다.
+2. 1~2분 뒤 `https://내아이디.github.io/campus-map/admin.html`을 열고 내 구글 계정으로 로그인합니다. 이 계정이 관리자가 됩니다.
 3. **보안 규칙 복사**를 누르고, Realtime Database의 **규칙** 탭 내용을 전부 지운 뒤 붙여 넣고 **게시**.
 4. admin.html에서 **다시 점검**을 눌러 모두 ‘됨’이면 끝입니다.
 
@@ -34,7 +34,7 @@
 
 - `admin.html`에서 학생을 골라 지우거나, 한 사람이 만든 것을 한꺼번에 지우거나, 추가를 잠글 수 있습니다.
 - 한 사람(기기)당 학생은 지도마다 10명까지입니다. 이 제한은 화면뿐 아니라 보안 규칙에서도 막습니다.
-- `config.js`의 `apiKey`는 비밀번호가 아니라 프로젝트를 가리키는 값이라 공개돼도 됩니다. 저장 권한은 보안 규칙이 정합니다. 관리자 비밀번호는 어디에도 적어 두지 마세요.
+- `config.js`의 `apiKey`는 비밀번호가 아니라 프로젝트를 가리키는 값이라 공개돼도 됩니다. 저장 권한은 보안 규칙이 정합니다.
 
 ## 출처
 
