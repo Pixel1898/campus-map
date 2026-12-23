@@ -1,6 +1,9 @@
-// Firebase 콘솔 > 프로젝트 설정 > 내 앱에 나오는 const firebaseConfig = {...}; 부분을
-// 통째로 복사해서 아래 다섯 줄 대신 붙여 넣으세요. (import, initializeApp 줄은 필요 없어요)
 const firebaseConfig = {
-  apiKey: "",
-  databaseURL: "",
+  apiKey: "AIzaSyBblNs1mehLbyyeDp5pOKcYFsPn9kpTqyA",
+  authDomain: "campus-map-1ce5e.firebaseapp.com",
+  databaseURL: "https://campus-map-1ce5e-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "campus-map-1ce5e",
+  storageBucket: "campus-map-1ce5e.firebasestorage.app",
+  messagingSenderId: "529014167066",
+  appId: "1:529014167066:web:915f6b5199d493bf5723a3"
 };
