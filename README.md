@@ -38,5 +38,5 @@
 
 ## 출처
 
-- 지도: © [OpenStreetMap](https://www.openstreetmap.org/copyright) 기여자 (ODbL). 고도: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). 층수는 추정이고, 주택가 건물 대부분은 빈 곳을 채운 가상 건물입니다.
+- 지도: © [OpenStreetMap](https://www.openstreetmap.org/copyright) 기여자 (ODbL). 고도: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). 건물 외관과 바닥(보도블럭, 잔디, 광장)은 위성사진(Esri World Imagery)과 카카오맵, 거리 사진을 보고 맞췄습니다. 캠퍼스 바로 옆 동네는 위성사진에 보이는 건물을 옮긴 것이고, 더 바깥 주택가는 대부분 빈 곳을 채운 가상 건물입니다. 층수는 대부분 추정입니다.
 - `lib/`는 Firebase JavaScript SDK 13.5.1(Apache License 2.0), 3D 그리기는 three.js(MIT).
